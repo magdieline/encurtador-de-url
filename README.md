@@ -1,6 +1,7 @@
 # encurtador-de-url
 
 [![CI](https://github.com/magdieline/encurtador-de-url/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/magdieline/encurtador-de-url/actions/workflows/ci.yml)
+[![Docker](https://github.com/magdieline/encurtador-de-url/actions/workflows/docker.yml/badge.svg?branch=main)](https://github.com/magdieline/encurtador-de-url/actions/workflows/docker.yml)
 
 API para encurtar URLs, feita com [hapi](https://hapi.dev) e SQLite.
 
@@ -21,6 +22,24 @@ Durante o desenvolvimento, use `npm run start:dev`: o [nodemon](https://nodemon.
 A API sobe em `http://localhost:3000` e a documentação (Swagger) fica em `http://localhost:3000/docs`.
 
 O banco SQLite é criado automaticamente no caminho de `DB_PATH` (padrão `./data/encurtador.db`).
+
+## Docker
+
+A cada merge na `main`, o GitHub Actions constrói, testa e publica a imagem em `ghcr.io/magdieline/encurtador-de-url` (tags `latest` e o SHA curto do commit; tags `v1.2.3` do Git geram `1.2.3` e `1.2`).
+
+```bash
+docker run -d --name encurtador \
+  -p 3000:3000 \
+  -e BASE_URL=https://meu-dominio.com \
+  -v encurtador-dados:/app/data \
+  ghcr.io/magdieline/encurtador-de-url:latest
+```
+
+- O volume em `/app/data` guarda o banco SQLite. **Sem ele, os links somem quando o container é recriado.**
+- Defina `BASE_URL` com o endereço público, senão a `shortUrl` sai como `http://0.0.0.0:3000/...`.
+- O container roda sem root, tem `HEALTHCHECK` em `/healthcheck` e encerra de forma limpa com `docker stop`.
+
+Para construir localmente: `docker build -t encurtador .`
 
 ## Variáveis de ambiente
 
