@@ -1,23 +1,20 @@
-const HapiAlive = require('hapi-alive');
+const Inert = require('@hapi/inert');
+const Vision = require('@hapi/vision');
+const HapiSwagger = require('hapi-swagger');
 const pack = require('./package.json');
 
 module.exports = [
+  Inert,
+  Vision,
   {
-    plugin: HapiAlive,
+    plugin: HapiSwagger,
     options: {
-      path: '/healthcheck',
-      tags: ['health', 'monitor'],
-      responses: {
-        healthy: {
-          message: `Version: ${pack.version}`,
-        },
-        unhealthy: {
-          statusCode: 400,
-        },
+      info: {
+        title: pack.name,
+        description: pack.description,
+        version: pack.version,
       },
-      healthCheck: async () => {
-        await true;
-      },
+      documentationPath: '/docs',
     },
   },
 ];
