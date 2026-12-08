@@ -24,4 +24,13 @@ describe('server', () => {
     const response = await helpers.request.get({ url: '/healthcheck', headers: headers({ showAuth: false }) });
     assert.equal(response.statusCode, 200);
   });
+  it('deve redirecionar a raiz para a documentação', async () => {
+    const response = await helpers.request.get({ url: '/' });
+    assert.equal(response.statusCode, 302);
+    assert.equal(response.headers.location, '/docs');
+  });
+  it('deve abrir a documentação para onde a raiz redireciona', async () => {
+    const response = await helpers.request.get({ url: '/docs' });
+    assert.equal(response.statusCode, 200);
+  });
 });

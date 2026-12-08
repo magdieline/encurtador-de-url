@@ -19,7 +19,7 @@ npm start
 
 Durante o desenvolvimento, use `npm run start:dev`: o [nodemon](https://nodemon.io) reinicia o servidor a cada alteração nos arquivos.
 
-A API sobe em `http://localhost:3000` e a documentação (Swagger) fica em `http://localhost:3000/docs`.
+A API sobe em `http://localhost:3000` e a documentação (Swagger) fica em `http://localhost:3000/docs`. Abrir a raiz (`http://localhost:3000/`) também leva para a documentação.
 
 O banco SQLite é criado automaticamente no caminho de `DB_PATH` (padrão `./data/encurtador.db`).
 
