@@ -10,7 +10,8 @@
     "lint:fix": "eslint --fix .",
     "test": "npm run test:unit && npm run test:int",
     "test:unit": "node --test --require ./test/setup.js \"test/v1/unit/**/*.spec.js\"",
-    "test:int": "node --test --require ./test/setup.js \"test/v1/integration/*.spec.js\""
+    "test:int": "node --test --require ./test/setup.js \"test/v1/integration/*.spec.js\"",
+    "prepare": "husky"
   },
   "repository": {
     "type": "git",
@@ -40,6 +41,7 @@
     "@stylistic/eslint-plugin": "^6.1.0",
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
+    "husky": "^9.1.7",
     "nodemon": "^3.1.14"
   },
   "directories": {

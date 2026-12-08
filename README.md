@@ -88,3 +88,14 @@ npm run lint
 O [GitHub Actions](.github/workflows/ci.yml) roda o lint e os testes em todo PR e em todo push na `develop` e na `main`.
 
 Os testes usam o executor nativo do Node ([`node:test`](https://nodejs.org/api/test.html)), sem bibliotecas extras, e um banco SQLite em memória.
+
+### Hook de commit (Husky)
+
+O `npm install` ativa o [Husky](https://typicode.github.io/husky/), que roda `npm run lint` e `npm test` antes de cada commit ([.husky/pre-commit](.husky/pre-commit)). Se algum falhar, o commit é cancelado. Numa emergência, dá para pular com `git commit --no-verify`.
+
+Se você usa nvm e faz commits por uma interface gráfica (por exemplo, o Git do VS Code) e aparece `npm: command not found`, crie o arquivo `~/.config/husky/init.sh` com:
+
+```sh
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+```
