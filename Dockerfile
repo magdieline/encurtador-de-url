@@ -4,9 +4,11 @@
 FROM node:22-slim AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
-# O script "prepare" ativa o Husky, que é dependência de desenvolvimento e não existe aqui.
-RUN npm pkg delete scripts.prepare \
-  && npm ci --omit=dev \
+# --ignore-scripts:
+# - o better-sqlite3 já traz o SQLite compilado (prebuilds/); sem isso o npm tenta compilar
+#   com node-gyp, o que exige Python e g++ (que a imagem slim não tem);
+# - pula também o "prepare" (Husky, só de desenvolvimento) e o postinstall de telemetria do @scarf/scarf.
+RUN npm ci --omit=dev --ignore-scripts \
   && npm cache clean --force
 
 # ---- Etapa 2: imagem final ----
