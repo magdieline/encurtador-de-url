@@ -8,7 +8,7 @@ API de encurtamento de URLs em Node.js com hapi 21 e SQLite (`better-sqlite3`). 
 
 ## Comandos
 
-O projeto roda no Ubuntu (WSL) com Node 22 via nvm (`source ~/.nvm/nvm.sh`).
+O projeto roda no Ubuntu (WSL) com Node 22 via nvm (`source ~/.nvm/nvm.sh`; a versão está no `.nvmrc` e em `engines`).
 
 ```bash
 npm install
@@ -18,7 +18,7 @@ npm run start:dev         # com nodemon (reinicia ao salvar; ignora test/ e data
 npm test                  # unitários e depois integração
 npm run test:unit
 npm run test:int
-npm run lint              # use o script: `npx eslint` sem node_modules baixa o ESLint 10, que não lê o .eslintrc.js
+npm run lint              # npm run lint:fix corrige o que for automático
 ```
 
 Para rodar um único arquivo ou teste (o `.mocharc.json` é carregado automaticamente):
@@ -44,7 +44,7 @@ Fluxo: `index.js` → `server.js` → `register.js` (plugins) + `routes/` → `s
 
 ## Convenções
 
-- **Lint:** ESLint 7 com `airbnb-base` e `babel-eslint` (`.eslintrc.js`). Indentação de 2 espaços, vírgula no final de objetos multilinha, parênteses em arrow functions só quando necessário (`arrow-parens: as-needed`), cadeias longas de métodos quebradas em várias linhas (`newline-per-chained-call`).
+- **Lint:** ESLint 10 com flat config (`eslint.config.js`): `@eslint/js` recommended, regras de boas práticas do antigo airbnb-base recriadas à mão e estilo pelo `@stylistic/eslint-plugin`. Não existe mais `.eslintrc.js`, `babel-eslint` nem `airbnb-base`. Estilo: 2 espaços, ponto e vírgula, aspas simples, vírgula no final de listas multilinha, parênteses em arrow functions só quando necessário, cadeias com mais de 4 métodos quebradas em linhas. A regra `@stylistic/list-style` exige um item por linha quando um objeto/array ocupa várias linhas, e espaço dentro de `{ }` mas não de `[ ]`.
 - **Fluxo de branches:** `feature/*`, `fix/*`, `chore/*` → PR para `develop` → PR de `develop` para `main`.
 - **Mensagens de commit:** em português, no formato `tipo - descrição` (ex.: `feat - ...`, `fix - ...`, `chore - ...`).
 - **Identidade do Git:** o repositório tem identidade local própria, com o e-mail noreply do GitHub, diferente da configuração global da máquina. Não altere.

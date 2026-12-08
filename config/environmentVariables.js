@@ -11,5 +11,9 @@ const {
 const BASE_URL = process.env.BASE_URL || `http://${HOST}:${PORT}`;
 
 module.exports = {
-  PORT, HOST, NODE_ENV, DB_PATH, BASE_URL,
+  PORT,
+  HOST,
+  NODE_ENV,
+  DB_PATH,
+  BASE_URL,
 };
