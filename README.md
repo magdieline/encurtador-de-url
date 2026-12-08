@@ -83,4 +83,4 @@ npm test
 npm run lint
 ```
 
-Os testes usam um banco SQLite em memória.
+Os testes usam o executor nativo do Node ([`node:test`](https://nodejs.org/api/test.html)), sem bibliotecas extras, e um banco SQLite em memória.

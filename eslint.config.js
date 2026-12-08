@@ -74,10 +74,4 @@ module.exports = [
       '@stylistic/linebreak-style': 'off',
     },
   },
-  {
-    files: ['test/**/*.js'],
-    languageOptions: {
-      globals: { ...globals.mocha },
-    },
-  },
 ];
