@@ -46,7 +46,3 @@ Fluxo: `index.js` → `server.js` → `register.js` (plugins) + `routes/` → `s
 - **Mensagens de commit:** em português, no formato `tipo - descrição` (ex.: `feat - ...`, `fix - ...`, `chore - ...`).
 - **Identidade do Git:** o repositório tem identidade local própria, com o e-mail noreply do GitHub, diferente da configuração global da máquina. Não altere.
 - O arquivo do banco (`data/`) e o `.env` não vão para o Git.
-
-## Observações
-
-- A configuração "Mocha Tests" em `.vscode/launch.json` aponta para `test/unit/v2`, um caminho que não existe (os testes ficam em `test/v1/`).
