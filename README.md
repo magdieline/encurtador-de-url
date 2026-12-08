@@ -1,10 +1,12 @@
 # encurtador-de-url
 
+[![CI](https://github.com/magdieline/encurtador-de-url/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/magdieline/encurtador-de-url/actions/workflows/ci.yml)
+
 API para encurtar URLs, feita com [hapi](https://hapi.dev) e SQLite.
 
 ## Requisitos
 
-- Node.js 22 (ou 18+)
+- Node.js 22 ou superior (com nvm: `nvm use`, que lê o `.nvmrc`)
 
 ## Como rodar
 
@@ -13,6 +15,8 @@ npm install
 cp .env.example .env
 npm start
 ```
+
+Durante o desenvolvimento, use `npm run start:dev`: o [nodemon](https://nodemon.io) reinicia o servidor a cada alteração nos arquivos.
 
 A API sobe em `http://localhost:3000` e a documentação (Swagger) fica em `http://localhost:3000/docs`.
 
@@ -30,29 +34,46 @@ O banco SQLite é criado automaticamente no caminho de `DB_PATH` (padrão `./dat
 
 ## Endpoints
 
-| Método | Rota               | Descrição                                       |
-|--------|--------------------|-------------------------------------------------|
-| POST   | `/v1/urls`         | Encurta uma URL                                 |
-| GET    | `/{code}`          | Redireciona (302) para a URL original           |
-| GET    | `/v1/urls/{code}`  | Mostra os dados e o número de acessos           |
-| GET    | `/healthcheck`     | Verifica se a API está no ar                    |
+| Método | Rota              | Descrição                                                         |
+|--------|-------------------|-------------------------------------------------------------------|
+| POST   | `/v1/urls`        | Encurta uma URL (`url` obrigatória, `dataExpiracao` opcional)     |
+| GET    | `/v1/urls`        | Lista as URLs, mais recentes primeiro (`?limit=50&offset=0`)      |
+| GET    | `/v1/urls/{id}`   | Consulta uma URL e o número de acessos                            |
+| PATCH  | `/v1/urls/{id}`   | Altera `url` e/ou `dataExpiracao` (`null` remove a expiração)     |
+| DELETE | `/v1/urls/{id}`   | Apaga uma URL (`204`)                                             |
+| GET    | `/{uri}`          | Redireciona (`302`) para a URL original; `410` se o link expirou  |
+| GET    | `/healthcheck`    | Verifica se a API está no ar                                      |
+
+### Campos
+
+| Campo           | Tipo                 | Descrição                                            |
+|-----------------|----------------------|------------------------------------------------------|
+| `id`            | integer              | Identificador                                        |
+| `uri`           | string               | Código curto (7 caracteres)                          |
+| `url`           | string               | URL original (http ou https)                         |
+| `quantAcessos`  | integer              | Quantidade de redirecionamentos                      |
+| `dataExpiracao` | date (ISO 8601)/null | Depois dessa data o link responde `410`; `null` = nunca expira |
+| `dataCriacao`   | date (ISO 8601)      | Data de criação                                      |
+| `shortUrl`      | string               | URL curta pronta para compartilhar                   |
 
 ### Exemplo
 
 ```bash
 curl -X POST http://localhost:3000/v1/urls \
   -H "Content-Type: application/json" \
-  -d '{"url": "https://github.com/magdieline/encurtador-de-url"}'
+  -d '{"url": "https://github.com/magdieline/encurtador-de-url", "dataExpiracao": "2027-01-31T23:59:59Z"}'
 ```
 
 Resposta (`201`):
 
 ```json
 {
-  "code": "aZ3k9Qx",
-  "originalUrl": "https://github.com/magdieline/encurtador-de-url",
-  "clicks": 0,
-  "createdAt": "2026-12-08 21:30:00",
+  "id": 1,
+  "uri": "aZ3k9Qx",
+  "url": "https://github.com/magdieline/encurtador-de-url",
+  "quantAcessos": 0,
+  "dataExpiracao": "2027-01-31T23:59:59.000Z",
+  "dataCriacao": "2026-12-08T21:30:00.000Z",
   "shortUrl": "http://localhost:3000/aZ3k9Qx"
 }
 ```
@@ -64,4 +85,17 @@ npm test
 npm run lint
 ```
 
-Os testes usam um banco SQLite em memória.
+O [GitHub Actions](.github/workflows/ci.yml) roda o lint e os testes em todo PR e em todo push na `develop` e na `main`.
+
+Os testes usam o executor nativo do Node ([`node:test`](https://nodejs.org/api/test.html)), sem bibliotecas extras, e um banco SQLite em memória.
+
+### Hook de commit (Husky)
+
+O `npm install` ativa o [Husky](https://typicode.github.io/husky/), que roda `npm run lint` e `npm test` antes de cada commit ([.husky/pre-commit](.husky/pre-commit)). Se algum falhar, o commit é cancelado. Numa emergência, dá para pular com `git commit --no-verify`.
+
+Se você usa nvm e faz commits por uma interface gráfica (por exemplo, o Git do VS Code) e aparece `npm: command not found`, crie o arquivo `~/.config/husky/init.sh` com:
+
+```sh
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+```

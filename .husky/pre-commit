@@ -1,0 +1,4 @@
+# Roda antes de cada commit: se o lint ou os testes falharem, o commit é cancelado.
+# Para pular numa emergência: git commit --no-verify
+npm run lint
+npm test

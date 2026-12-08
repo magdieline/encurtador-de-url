@@ -12,5 +12,6 @@ module.exports = {
   request: {
     get: ({ url, headers, params = '' }) => app.inject({ method: 'GET', url: `${url}${params}`, headers }),
     post: params => app.inject({ method: 'POST', ...params }),
+    inject: params => app.inject(params),
   },
 };

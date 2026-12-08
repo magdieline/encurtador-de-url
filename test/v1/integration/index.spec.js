@@ -1,4 +1,10 @@
-const chai = require('chai');
+const {
+  describe,
+  it,
+  before,
+  after,
+} = require('node:test');
+const assert = require('node:assert/strict');
 const helpers = require('./helpers');
 
 const headers = ({ authorization = 'token', showAuth = true }) => ({
@@ -16,6 +22,6 @@ describe('server', () => {
   });
   it('deve retornar statusCode 200', async () => {
     const response = await helpers.request.get({ url: '/healthcheck', headers: headers({ showAuth: false }) });
-    chai.expect(response.statusCode).to.equal(200);
+    assert.equal(response.statusCode, 200);
   });
 });
