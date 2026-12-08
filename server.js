@@ -1,6 +1,7 @@
 const Hapi = require('@hapi/hapi');
 const config = require('./config');
 const register = require('./register');
+const routes = require('./routes');
 
 
 module.exports = (async () => {
@@ -12,6 +13,7 @@ module.exports = (async () => {
   });
 
   await server.register(register);
+  server.route(routes);
 
   return server;
 })();
