@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
+    "start:dev": "nodemon index.js",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "test": "npm run test:unit && npm run test:int",
@@ -38,6 +39,7 @@
     "eslint-config-airbnb-base": "^14.2.1",
     "eslint-plugin-import": "^2.9.0",
     "mocha": "^10.0.0",
+    "nodemon": "^3.1.14",
     "sinon": "^14.0.1"
   },
   "directories": {

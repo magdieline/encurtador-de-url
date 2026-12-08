@@ -14,6 +14,7 @@ O projeto roda no Ubuntu (WSL) com Node 22 via nvm (`source ~/.nvm/nvm.sh`).
 npm install
 cp .env.example .env      # PORT, HOST, NODE_ENV, DB_PATH, BASE_URL
 npm start                 # http://localhost:3000, Swagger em /docs
+npm run start:dev         # com nodemon (reinicia ao salvar; ignora test/ e data/, ver nodemon.json)
 npm test                  # unitários e depois integração
 npm run test:unit
 npm run test:int
