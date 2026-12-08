@@ -9,8 +9,8 @@
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "test": "npm run test:unit && npm run test:int",
-    "test:unit": "mocha ./test/v1/unit/**/*.spec.js",
-    "test:int": "mocha ./test/v1/integration/*.spec.js"
+    "test:unit": "node --test --require ./test/setup.js \"test/v1/unit/**/*.spec.js\"",
+    "test:int": "node --test --require ./test/setup.js \"test/v1/integration/*.spec.js\""
   },
   "repository": {
     "type": "git",
@@ -38,12 +38,9 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@stylistic/eslint-plugin": "^6.1.0",
-    "chai": "^4.3.6",
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
-    "mocha": "^10.0.0",
-    "nodemon": "^3.1.14",
-    "sinon": "^14.0.1"
+    "nodemon": "^3.1.14"
   },
   "directories": {
     "test": "test"

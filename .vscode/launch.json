@@ -5,23 +5,21 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "args": [
-        "-u",
-        "bdd",
-        "--timeout",
-        "999999",
-        "--colors",
-        "${workspaceFolder}/test/v1/**/*.spec.js"
+      "type": "node",
+      "request": "launch",
+      "name": "Testes (node:test)",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "--test",
+        "--require",
+        "./test/setup.js",
+        "test/v1/**/*.spec.js"
       ],
       "cwd": "${workspaceFolder}",
-      "internalConsoleOptions": "openOnSessionStart",
-      "name": "Mocha Tests",
-      "program": "${workspaceFolder}/node_modules/mocha/bin/_mocha",
-      "request": "launch",
+      "console": "integratedTerminal",
       "skipFiles": [
         "<node_internals>/**"
-      ],
-      "type": "node"
+      ]
     },
     {
       "type": "node",
