@@ -1,5 +1,7 @@
 # encurtador-de-url
 
+[![CI](https://github.com/magdieline/encurtador-de-url/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/magdieline/encurtador-de-url/actions/workflows/ci.yml)
+
 API para encurtar URLs, feita com [hapi](https://hapi.dev) e SQLite.
 
 ## Requisitos
@@ -82,5 +84,7 @@ Resposta (`201`):
 npm test
 npm run lint
 ```
+
+O [GitHub Actions](.github/workflows/ci.yml) roda o lint e os testes em todo PR e em todo push na `develop` e na `main`.
 
 Os testes usam o executor nativo do Node ([`node:test`](https://nodejs.org/api/test.html)), sem bibliotecas extras, e um banco SQLite em memória.
