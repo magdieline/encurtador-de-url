@@ -18,7 +18,7 @@
     "url": "git+https://github.com/magdieline/encurtador-de-url.git"
   },
   "author": "Magdieline",
-  "license": "ISC",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/magdieline/encurtador-de-url/issues"
   },
