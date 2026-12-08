@@ -73,5 +73,12 @@ const registerClick = uri => statements.incrementClicks.run(uri).changes > 0;
 const isExpired = (url, now = new Date()) => Boolean(url.dataExpiracao) && new Date(url.dataExpiracao) <= now;
 
 module.exports = {
-  create, list, findById, findByUri, update, remove, registerClick, isExpired,
+  create,
+  list,
+  findById,
+  findByUri,
+  update,
+  remove,
+  registerClick,
+  isExpired,
 };

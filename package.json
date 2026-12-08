@@ -22,6 +22,9 @@
     "url": "https://github.com/magdieline/encurtador-de-url/issues"
   },
   "homepage": "https://github.com/magdieline/encurtador-de-url#readme",
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
     "@hapi/boom": "^10.0.1",
     "@hapi/hapi": "^21.3.12",
@@ -33,11 +36,11 @@
     "joi": "^17.6.4"
   },
   "devDependencies": {
-    "babel-eslint": "^10.1.0",
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.1.0",
     "chai": "^4.3.6",
-    "eslint": "^7.32.0",
-    "eslint-config-airbnb-base": "^14.2.1",
-    "eslint-plugin-import": "^2.9.0",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
     "mocha": "^10.0.0",
     "nodemon": "^3.1.14",
     "sinon": "^14.0.1"

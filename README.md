@@ -4,7 +4,7 @@ API para encurtar URLs, feita com [hapi](https://hapi.dev) e SQLite.
 
 ## Requisitos
 
-- Node.js 22 (ou 18+)
+- Node.js 22 ou superior (com nvm: `nvm use`, que lê o `.nvmrc`)
 
 ## Como rodar
 
