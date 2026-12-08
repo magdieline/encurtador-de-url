@@ -1,0 +1,93 @@
+name: Docker
+
+# PR: só constrói e testa a imagem (não publica).
+# Merge na main ou tag v*: constrói, testa e publica no GitHub Container Registry (ghcr.io).
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}
+  # Publica só a partir da main ou de uma tag de versão.
+  PUBLISH: ${{ github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') }}
+
+jobs:
+  imagem:
+    name: Build, teste e publicação da imagem
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+
+      - name: Preparar o Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Definir tags da imagem
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=sha,format=short
+
+      - name: Construir a imagem para teste
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: encurtador:teste
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Testar o container
+        run: |
+          docker run -d --name api -p 3000:3000 -e BASE_URL=http://localhost:3000 encurtador:teste
+          for i in $(seq 1 30); do
+            curl -fs http://localhost:3000/healthcheck && break
+            sleep 1
+          done
+          curl -fs http://localhost:3000/healthcheck
+          curl -fs -X POST http://localhost:3000/v1/urls \
+            -H 'Content-Type: application/json' \
+            -d '{"url":"https://github.com"}'
+          docker stop api
+          test "$(docker inspect -f '{{.State.ExitCode}}' api)" = "0"
+
+      - name: Mostrar logs do container
+        if: always()
+        run: docker logs api || true
+
+      - name: Login no GitHub Container Registry
+        if: env.PUBLISH == 'true'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publicar a imagem
+        if: env.PUBLISH == 'true'
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
