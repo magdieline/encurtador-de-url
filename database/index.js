@@ -18,8 +18,15 @@ db.exec(`
     code TEXT NOT NULL UNIQUE,
     original_url TEXT NOT NULL,
     clicks INTEGER NOT NULL DEFAULT 0,
-    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+    expires_at TEXT
   )
 `);
+
+// Migração: bancos criados antes da issue #14 não têm a coluna expires_at.
+const columns = db.prepare('PRAGMA table_info(urls)').all().map(column => column.name);
+if (!columns.includes('expires_at')) {
+  db.exec('ALTER TABLE urls ADD COLUMN expires_at TEXT');
+}
 
 module.exports = db;
