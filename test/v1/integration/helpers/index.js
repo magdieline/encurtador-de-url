@@ -5,6 +5,8 @@ let app;
 module.exports = {
   startServer: async () => {
     app = await server;
+    // Registra as rotas do Swagger sem abrir uma porta de rede.
+    await app.initialize();
   },
   stopServer: async () => {
     await app.stop();

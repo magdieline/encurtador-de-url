@@ -20,6 +20,15 @@ describe('server', () => {
   after(async () => {
     await helpers.stopServer();
   });
+  it('deve redirecionar a raiz para a documentação da API', async () => {
+    const response = await helpers.request.get({ url: '/' });
+    assert.equal(response.statusCode, 302);
+    assert.equal(response.headers.location, '/docs');
+
+    const docs = await helpers.request.get({ url: response.headers.location });
+    assert.equal(docs.statusCode, 200);
+    assert.match(docs.headers['content-type'], /^text\/html/);
+  });
   it('deve retornar statusCode 200', async () => {
     const response = await helpers.request.get({ url: '/healthcheck', headers: headers({ showAuth: false }) });
     assert.equal(response.statusCode, 200);
